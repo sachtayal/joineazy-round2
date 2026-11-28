@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 242 245 250; --surface: 255 255 255; --ink: 15 23 42; --muted: 100 116 139; --line: 226 232 240;
+  --brand: 11 110 138; --violet: 124 92 255; --coral: 255 107 74; --sun: 255 193 69; --ok: 16 163 127; --bad: 220 38 38;
+}
+.dark {
+  --bg: 8 13 24; --surface: 16 24 40; --ink: 232 238 247; --muted: 148 163 184; --line: 36 48 70;
+  --brand: 56 189 220; --violet: 150 128 255; --coral: 255 133 104; --sun: 255 204 102; --ok: 52 211 153; --bad: 248 113 113;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-bg font-sans text-ink antialiased; background-image: radial-gradient(60rem 30rem at 85% -10%, rgb(var(--brand) / .10), transparent), radial-gradient(40rem 24rem at -10% 10%, rgb(var(--violet) / .08), transparent); background-attachment: fixed; }
+h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; letter-spacing: -0.01em; }
+
+@layer components {
+  .card { @apply rounded-2xl bg-surface p-5 shadow-soft ring-1 ring-line; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .btn-primary { @apply btn bg-brand text-white shadow-md shadow-brand/25 hover:brightness-110; }
+  .dark .btn-primary { @apply text-[#06202a]; }
+  .btn-ghost { @apply btn bg-surface text-ink ring-1 ring-line hover:bg-line/50; }
+  .btn-danger { @apply btn bg-bad/10 text-bad hover:bg-bad/20; }
+  .input { @apply w-full rounded-xl border-0 bg-surface px-3.5 py-2.5 text-sm text-ink ring-1 ring-line transition placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand; }
+  .input-err { @apply ring-2 ring-bad focus:ring-bad; }
+  .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold; }
+  .label { @apply mb-1.5 block text-xs font-bold uppercase tracking-wide text-muted; }
+  .page { @apply mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-10; animation: fadeUp .45s ease both; }
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes confetti { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 260px)) rotate(var(--r)); opacity: 0; } }
+@keyframes stripes { to { background-position: 28px 0; } }
+.pop { animation: pop .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.draw-circle { stroke-dasharray: 170; stroke-dashoffset: 170; animation: drawCheck .6s ease-out forwards; }
+.draw-check { stroke-dasharray: 40; stroke-dashoffset: 40; animation: drawCheck .4s .45s ease-out forwards; }
+.skeleton { background: linear-gradient(90deg, rgb(var(--line)) 25%, rgb(var(--line) / .45) 50%, rgb(var(--line)) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.stripe-bar { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .25) 0 8px, transparent 8px 16px); background-size: 28px 28px; animation: stripes 1s linear infinite; }
+.stagger > * { animation: fadeUp .5s ease both; }
+.stagger > *:nth-child(2) { animation-delay: .06s; } .stagger > *:nth-child(3) { animation-delay: .12s; }
+.stagger > *:nth-child(4) { animation-delay: .18s; } .stagger > *:nth-child(5) { animation-delay: .24s; } .stagger > *:nth-child(6) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
