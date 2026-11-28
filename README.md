@@ -13,9 +13,16 @@ Add your own captures to `docs/screenshots/` and keep these links.
 
 | Login | Student dashboard | Assignment page |
 |---|---|---|
-| ![Login](docs/screenshots/login.png) | ![Student](docs/screenshots/student-dashboard.png) | ![Assignment](docs/screenshots/assignment.png) |
+| ![Login](<img width="959" height="438" alt="Screenshot 2026-11-28 100903" src="https://github.com/user-attachments/assets/3ee2cd1c-24f5-4609-af68-6484ff093e5b" />
+) | ![Student](<img width="422" height="372" alt="Screenshot 2026-11-28 085556" src="https://github.com/user-attachments/assets/73e2c727-c516-41a6-bd10-cd3d3c9f7a0b" />
+) | ![Assignment](<img width="428" height="312" alt="Screenshot 2026-11-28 084234" src="https://github.com/user-attachments/assets/54ac0b35-7c58-4ef7-b055-76d1357f02be" />
+
+) |
 | **Professor dashboard** | **Group management** | **Submissions table** |
-| ![Prof](docs/screenshots/professor-dashboard.png) | ![Group](docs/screenshots/group.png) | ![Submissions](docs/screenshots/submissions.png) |
+| ![Prof](<img width="301" height="362" alt="Screenshot 2026-11-28 100515" src="https://github.com/user-attachments/assets/917c5581-dca8-4241-96c6-a5ba10483c06" />
+) | ![Group](<img width="695" height="438" alt="Screenshot 2026-11-28 101432" src="https://github.com/user-attachments/assets/ef4760b3-3dac-4cb7-82ed-bee43b2cbe29" />
+) | ![Submissions](<img width="710" height="437" alt="image" src="https://github.com/user-attachments/assets/dcce257e-912d-488b-9c3f-6e52a66226ad" />
+) |
 
 ## What is new in Round 2
 - **Courses:** professors create courses; students enrol with a join code. Every assignment belongs to a course.
